@@ -20,3 +20,7 @@ Provide a keyless ESM library and CLI comparing raw force and its 13-period EMA 
 ## Test plan
 
 Test indicator arithmetic, time boundaries, alignment, gaps, volume, failures and CLI output. Intercept HTTP beneath each real client with representative payloads. Run typecheck, lint, build, offline tests and package verification. Check the live gate without enabling production traffic under standing rule 6.
+
+## Selection details
+
+Support BTC (default) and ETH, with optional venue selection. Consider the last three completed hours. Prefer the hour with the most venues having at least 14 consecutive valid candles, breaking ties by recency. Limit every included series to the same history length, up to 100 candles. Show any lag and fail the CLI on partial coverage. Resolve the Hyperliquid spot pair through the SDK. Use Bitget's public v3 candles method.
