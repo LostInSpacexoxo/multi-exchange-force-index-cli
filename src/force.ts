@@ -15,7 +15,7 @@ export function invalidCandle(candle: Candle): string | undefined {
   if (!Number.isFinite(candle.volume) || candle.volume < 0) return "missing or invalid base volume";
 }
 
-function sign(value: number) {
+function sign(value: number): "positive" | "negative" | "zero" {
   return value > 0 ? "positive" : value < 0 ? "negative" : "zero";
 }
 
